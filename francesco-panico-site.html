@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Francesco Panico — Accounting Specialist</title>
+<meta name="description" content="Accounting Specialist in Milan. Treasury, reconciliation, order-to-cash and month-end closing. SAP FI and Power BI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14251f;
+  --ink-soft:#3d5148;
+  --paper:#f8faf6;
+  --bar:#e4ede1;
+  --rule:#c6d5c4;
+  --credit:#1f6b4a;
+  --debit:#a1382a;
+  --gold:#8a7434;
+  --measure:74rem;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;}
+}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Source Serif 4",Georgia,serif;
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--measure);margin:0 auto;padding:0 clamp(1.25rem,4vw,3.5rem);}
+
+/* ---------- shared type ---------- */
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.7rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin:0 0 .9rem;
+}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.04;}
+h2{font-size:clamp(1.6rem,3.4vw,2.35rem);margin-bottom:.35rem;}
+h3{font-size:1.06rem;font-weight:600;letter-spacing:-.01em;}
+p{margin:0 0 1rem;}
+a{color:var(--credit);}
+a:focus-visible,button:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:2px;}
+
+/* ---------- header ---------- */
+.topbar{
+  border-bottom:1px solid var(--rule);
+  position:sticky;top:0;z-index:20;
+  background:rgba(248,250,246,.93);
+  backdrop-filter:blur(8px);
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:56px;}
+.mark{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;}
+.topnav{display:flex;gap:1.4rem;}
+.topnav a{
+  font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);text-decoration:none;
+}
+.topnav a:hover{color:var(--credit);}
+@media(max-width:680px){.topnav{display:none;}}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(3rem,8vw,5.5rem) 0 clamp(2rem,5vw,3.5rem);}
+.hero h1{font-size:clamp(2.7rem,8.5vw,5.4rem);}
+.hero .role{
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:400;
+  font-size:clamp(1.05rem,2.4vw,1.4rem);color:var(--ink-soft);
+  margin:.7rem 0 0;letter-spacing:.01em;
+}
+.hero .lede{max-width:36em;margin-top:1.4rem;font-size:1.08rem;}
+
+/* ---------- ledger (signature) ---------- */
+.ledger{
+  margin:clamp(2.2rem,5vw,3.2rem) 0 0;
+  border-top:2px solid var(--ink);
+  border-bottom:2px solid var(--ink);
+}
+.ledger-head{
+  display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(1rem,4vw,3rem);
+  border-bottom:1px solid var(--rule);
+}
+.ledger-head span{
+  font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;padding:.6rem 0;color:var(--ink-soft);
+}
+.ledger-head span:last-child{text-align:right;}
+.ledger-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:.25rem clamp(1rem,4vw,3rem);
+  padding:.85rem 0;
+  border-bottom:1px solid var(--rule);
+  opacity:0;transform:translateY(8px);
+  animation:rise .55s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.ledger-row:nth-child(2){animation-delay:.05s;}
+.ledger-row:nth-child(3){animation-delay:.13s;}
+.ledger-row:nth-child(4){animation-delay:.21s;}
+.ledger-row:nth-child(5){animation-delay:.29s;}
+.ledger-row:nth-child(6){animation-delay:.37s;}
+@keyframes rise{to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion:reduce){.ledger-row{opacity:1;transform:none;}}
+.ledger-row .l{font-weight:600;}
+.ledger-row .r{text-align:right;color:var(--ink-soft);}
+.ledger-total{
+  display:grid;grid-template-columns:1fr 1fr;gap:.25rem clamp(1rem,4vw,3rem);
+  padding:.9rem 0;
+  font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.06em;
+}
+.ledger-total .l{text-transform:uppercase;color:var(--ink-soft);letter-spacing:.16em;font-size:.68rem;align-self:center;}
+.ledger-total .r{text-align:right;color:var(--credit);font-weight:500;}
+@media(max-width:640px){
+  .ledger-head,.ledger-row,.ledger-total{grid-template-columns:1fr;}
+  .ledger-head span:last-child,.ledger-row .r,.ledger-total .r{text-align:left;}
+  .ledger-head span:last-child{display:none;}
+  .ledger-row .r{font-size:.94rem;}
+}
+
+/* ---------- buttons ---------- */
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem;}
+.btn{
+  display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.74rem;
+  letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+  padding:.72rem 1.15rem;border:1.5px solid var(--ink);color:var(--ink);
+  transition:background .18s ease,color .18s ease;
+}
+.btn:hover{background:var(--ink);color:var(--paper);}
+.btn--solid{background:var(--ink);color:var(--paper);}
+.btn--solid:hover{background:var(--credit);border-color:var(--credit);color:#fff;}
+
+/* ---------- sections ---------- */
+section{padding:clamp(3rem,7vw,5rem) 0;border-top:1px solid var(--rule);}
+.hero{border-top:none;}
+.striped{
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0 2.6rem,
+    var(--bar) 2.6rem 5.2rem
+  );
+}
+.sec-head{margin-bottom:2rem;}
+
+/* ---------- experience ---------- */
+.job{
+  padding:1.6rem 0;
+  border-bottom:1px solid var(--rule);
+  display:grid;grid-template-columns:11rem 1fr;gap:0 clamp(1rem,3vw,2.5rem);
+}
+.job:last-child{border-bottom:none;}
+.job .when{
+  font-family:"IBM Plex Mono",monospace;font-size:.76rem;
+  color:var(--ink-soft);padding-top:.25rem;letter-spacing:.02em;
+}
+.job .co{color:var(--credit);font-weight:600;font-family:"Bricolage Grotesque",sans-serif;font-size:.9rem;letter-spacing:.01em;}
+.job .ctx{font-style:italic;color:var(--ink-soft);font-size:.95rem;margin:.35rem 0 .8rem;}
+.job ul{margin:0;padding-left:1.05rem;}
+.job li{margin-bottom:.45rem;}
+.job li::marker{color:var(--rule);}
+@media(max-width:720px){
+  .job{grid-template-columns:1fr;}
+  .job .when{padding-top:0;margin-bottom:.5rem;}
+}
+
+/* ---------- skills ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.6rem 2.5rem;}
+.skill-grid h3{margin-bottom:.7rem;padding-bottom:.4rem;border-bottom:1.5px solid var(--ink);}
+.skill-grid ul{margin:0;padding:0;list-style:none;}
+.skill-grid li{padding:.3rem 0;border-bottom:1px dotted var(--rule);font-size:.96rem;}
+.tools{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.55rem;}
+.tool{
+  font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.06em;
+  border:1.5px solid var(--ink);padding:.38rem .7rem;
+}
+
+/* ---------- education ---------- */
+.edu{display:grid;grid-template-columns:11rem 1fr;gap:0 clamp(1rem,3vw,2.5rem);padding:1.15rem 0;border-bottom:1px solid var(--rule);}
+.edu:last-of-type{border-bottom:none;}
+.edu .when{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--ink-soft);}
+.edu .school{color:var(--ink-soft);font-size:.95rem;margin-top:.15rem;}
+@media(max-width:720px){.edu{grid-template-columns:1fr;}.edu .when{margin-bottom:.4rem;}}
+.langs{margin-top:1.8rem;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--ink-soft);letter-spacing:.03em;}
+
+/* ---------- contact ---------- */
+.contact{border-top:2px solid var(--ink);}
+.contact h2{margin-bottom:1.4rem;}
+.contact-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.2rem;margin-bottom:2rem;}
+.contact-list .label{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:.25rem;}
+.contact-list a{text-decoration:none;border-bottom:1px solid var(--rule);}
+.contact-list a:hover{border-color:var(--credit);}
+footer{border-top:1px solid var(--rule);padding:1.5rem 0 2.5rem;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.08em;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="mark">F. Panico</span>
+    <nav class="topnav">
+      <a href="#work">Experience</a>
+      <a href="#skills">What I do</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Milan, Italy · Open to accounting &amp; audit roles</p>
+    <h1>Francesco<br>Panico</h1>
+    <p class="role">Accounting Specialist — treasury, reconciliation, and month-end closing</p>
+    <p class="lede">I keep the numbers straight in high-volume, international finance teams: cash positions, invoices, payments, and closings that hold up when someone checks them.</p>
+
+    <div class="ledger">
+      <div class="ledger-head"><span>What I handle</span><span>What it produces</span></div>
+      <div class="ledger-row"><span class="l">Treasury &amp; bank reconciliation</span><span class="r">Cash positions that match the ledger</span></div>
+      <div class="ledger-row"><span class="l">Invoices, payments, AR &amp; AP</span><span class="r">Records that survive an audit</span></div>
+      <div class="ledger-row"><span class="l">Credit collection &amp; aging</span><span class="r">Balances recovered on time</span></div>
+      <div class="ledger-row"><span class="l">Provisions &amp; depreciation</span><span class="r">Closings without surprises</span></div>
+      <div class="ledger-row"><span class="l">Monthly reporting</span><span class="r">Results explained against budget</span></div>
+      <div class="ledger-total"><span class="l">In balance</span><span class="r">2+ years · 3 finance teams · SAP FI + Power BI</span></div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn--solid" href="Francesco_Panico_CV_Revised.pdf" download>Download CV</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Experience</p>
+      <h2>Where the work happened</h2>
+    </div>
+
+    <div class="job">
+      <div class="when">Jun 2025 —<br>Present</div>
+      <div>
+        <h3>Accounting Specialist</h3>
+        <p class="co">Elis Italia S.p.A.</p>
+        <p class="ctx">Core accounting and treasury for the Italian arm of a multi-service group.</p>
+        <ul>
+          <li>Oversee company treasury and perform bank reconciliations, keeping cash positions accurate and current.</li>
+          <li>Manage supplier portfolios and invoice registration, coordinating payments across both receivables and payables.</li>
+          <li>Handle provisions for bad debts and vehicle depreciation in support of month-end closings.</li>
+          <li>Drive monthly reporting, with commentary on closing results against budget.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">Apr 2025 —<br>Jun 2025</div>
+      <div>
+        <h3>Accounting and Administration</h3>
+        <p class="co">EasyPark Group</p>
+        <p class="ctx">Receivables and e-invoicing compliance in an international mobility-tech group.</p>
+        <ul>
+          <li>Managed customer accounts end to end, maintaining audit-ready AR records and driving credit collection.</li>
+          <li>Processed electronic invoicing under regulatory standards; verified payments and reconciled bank movements.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">Feb 2024 —<br>Jan 2025</div>
+      <div>
+        <h3>Accounts Receivable Specialist</h3>
+        <p class="co">Bracco Imaging S.p.A.</p>
+        <p class="ctx">AR operations and credit reporting for a global healthcare group in a regulated sector.</p>
+        <ul>
+          <li>Managed an international client base: invoice recording, payment application, and clearing of open items.</li>
+          <li>Analyzed ledgers to resolve discrepancies and ensure compliance with internal SOPs.</li>
+          <li>Produced cash collection reconciliations and credit aging reports; first point of contact for credit issues and refunds.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="striped">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Capabilities</p>
+      <h2>What I do</h2>
+    </div>
+    <div class="skill-grid">
+      <div>
+        <h3>Accounting operations</h3>
+        <ul>
+          <li>Treasury management</li>
+          <li>Bank &amp; cash reconciliation</li>
+          <li>Accounts receivable &amp; payable</li>
+          <li>Provisions &amp; depreciation</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Order to cash</h3>
+        <ul>
+          <li>Credit &amp; collections</li>
+          <li>Credit aging analysis</li>
+          <li>Electronic invoicing</li>
+          <li>Discrepancy resolution</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Closing &amp; control</h3>
+        <ul>
+          <li>Month-end closing</li>
+          <li>Budget variance analysis</li>
+          <li>Ledger analysis</li>
+          <li>SOP &amp; regulatory compliance</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tools">
+      <span class="tool">SAP FI</span>
+      <span class="tool">Microsoft Power BI</span>
+      <span class="tool">Microsoft Excel</span>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Education</p>
+      <h2>Studying while doing</h2>
+    </div>
+
+    <div class="edu">
+      <div class="when">2025 — Present</div>
+      <div>
+        <h3>MSc Management per l'Impresa — Accounting Profile (LM-77)</h3>
+        <p class="school">Catholic University of the Sacred Heart, Milan</p>
+      </div>
+    </div>
+
+    <div class="edu">
+      <div class="when">2021 — 2025</div>
+      <div>
+        <h3>BSc Economics and Business Management (L-18)</h3>
+        <p class="school">Catholic University of the Sacred Heart, Milan</p>
+      </div>
+    </div>
+
+    <p class="langs">Italian (native) · English (professional) · French (intermediate)</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's talk numbers</h2>
+    <p style="max-width:34em;">Open to accounting, finance, and audit roles in Milan and internationally. The fastest way to reach me is email.</p>
+    <div class="contact-list">
+      <div>
+        <span class="label">Email</span>
+        <a href="mailto:francesco.panic2001@outlook.it">francesco.panic2001@outlook.it</a>
+      </div>
+      <div>
+        <span class="label">Phone</span>
+        <a href="tel:+393248089132">+39 324 808 9132</a>
+      </div>
+      <div>
+        <span class="label">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/francesco-panico-1b4299236" target="_blank" rel="noopener">francesco-panico</a>
+      </div>
+      <div>
+        <span class="label">Based in</span>
+        <span>Milan, Italy</span>
+      </div>
+    </div>
+    <a class="btn btn--solid" href="Francesco_Panico_CV_Revised.pdf" download>Download CV (PDF)</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;width:100%;">
+    <span>Francesco Panico — Accounting Specialist</span>
+    <span>Milan, Italy</span>
+  </div>
+</footer>
+
+</body>
+</html>
